@@ -6,14 +6,16 @@
 using namespace geode::prelude;
 
 // --- VENTANA EMERGENTE (MENÚ FACHERO) ---
-class MovingGapPopup : public geode::Popup<> {
+class MovingGapPopup : public geode::Popup {
 protected:
     Slider* m_speedSlider = nullptr;
     Slider* m_ampSlider = nullptr;
     CCLabelBMFont* m_speedLabel = nullptr;
     CCLabelBMFont* m_ampLabel = nullptr;
 
-    bool setup() override {
+    bool init() {
+        if (!Popup::init(280.f, 210.f, "GJ_square02.png")) return false;
+
         this->setTitle("Moving Wave Gap");
 
         auto winSize = m_mainLayer->getContentSize();
@@ -92,7 +94,7 @@ protected:
 public:
     static MovingGapPopup* create() {
         auto ret = new MovingGapPopup();
-        if (ret && ret->initAnchored(280.f, 210.f, "GJ_square02.png")) {
+        if (ret && ret->init()) {
             ret->autorelease();
             return ret;
         }
@@ -108,8 +110,8 @@ class $modify(MovingGapPlayLayer, PlayLayer) {
         float m_lastOffset = 0.0f;
     };
 
-    bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
-        if (!PlayLayer::init(level, useReplay, dontCreateObjects)) return false;
+    bool init(GJGameLevel* level, bool dontCreateObjects) {
+        if (!PlayLayer::init(level, dontCreateObjects)) return false;
 
         auto winSize = CCDirector::sharedDirector()->getWinSize();
 
